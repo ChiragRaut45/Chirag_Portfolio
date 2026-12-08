@@ -293,7 +293,9 @@ nav .links a.active{
   opacity:0;
   transform:translateY(22px);
   animation:heroIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-play-state:paused;
 }
+body.ready .hero-enter,body.ready .ch{animation-play-state:running}
 .d1{animation-delay:.12s}
 .d2{animation-delay:.22s}
 .d3{animation-delay:.58s}
@@ -1240,20 +1242,112 @@ footer{
 .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--c1);outline-offset:3px}
 .loader{
-  position:fixed;inset:0;z-index:50;
+  position:fixed;inset:0;z-index:55;
   background:var(--bg);
   display:grid;place-items:center;
-  transition:opacity .45s ease,visibility .45s ease;
+  padding:20px;
+  cursor:pointer;
+  transition:opacity .55s cubic-bezier(.16,1,.3,1),visibility .55s,transform .55s cubic-bezier(.16,1,.3,1),filter .55s;
 }
-.loader b{
+.loader::before{
+  content:"";
+  position:absolute;
+  width:min(540px,90vw);height:min(540px,90vw);
+  border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c1) 18%,transparent),color-mix(in srgb,var(--c2) 14%,transparent) 45%,transparent 70%);
+  filter:blur(55px);
+  pointer-events:none;
+}
+.cipher-card{
+  position:relative;
+  width:min(470px,100%);
+  padding:28px 28px 22px;
+  border-radius:24px;
+  background:var(--card);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line-strong);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.08);
+  text-align:left;
+}
+.cipher-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mute);
+  margin-bottom:18px;
+}
+.cipher-badge{display:inline-flex;align-items:center;gap:8px}
+.cipher-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--c1);
+  box-shadow:0 0 12px var(--c1);
+  transition:background .25s,box-shadow .25s;
+}
+.loader.verified .cipher-dot{background:var(--ok);box-shadow:0 0 14px var(--ok)}
+.cipher-name{
   font-family:var(--font-display);
-  font-size:66px;
+  font-size:clamp(28px,6.5vw,42px);
   font-weight:800;
-  letter-spacing:-.05em;
-  animation:pop .65s ease-in-out infinite alternate;
+  letter-spacing:.08em;
+  line-height:1.15;
+  margin:0 0 20px;
+  white-space:nowrap;
+  overflow:hidden;
 }
-@keyframes pop{from{transform:scale(.9);opacity:.5}}
-.loader.done{opacity:0;visibility:hidden}
+.cipher-name .c-lock{
+  background:linear-gradient(105deg,var(--c1),var(--c2),var(--c3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.cipher-name .c-mix{
+  font-family:var(--font-mono);
+  font-weight:500;
+  color:var(--c1);
+  opacity:.72;
+}
+.cipher-bar{
+  height:4px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 10%,transparent);
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.cipher-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  box-shadow:0 0 14px color-mix(in srgb,var(--c1) 70%,transparent);
+}
+.cipher-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--mute);
+  font-variant-numeric:tabular-nums;
+}
+.loader.verified .cipher-status{color:var(--ok)}
+.cipher-skip{
+  margin-top:14px;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mute);
+  opacity:.65;
+  text-align:right;
+}
+.loader.done{opacity:0;visibility:hidden;transform:scale(1.04);filter:blur(10px)}
 .glow{
   position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;
   pointer-events:none;z-index:-1;transform:translate(-50%,-50%);
@@ -1261,7 +1355,7 @@ footer{
   transition:left .1s ease-out,top .1s ease-out;
 }
 @media (hover:none){.glow{display:none}}
-.ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(7deg);animation:up .75s cubic-bezier(.16,1,.3,1) forwards}
+.ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(7deg);animation:up .75s cubic-bezier(.16,1,.3,1) forwards;animation-play-state:paused}
 @keyframes up{to{opacity:1;transform:none}}
 .top{
   position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));
@@ -1313,7 +1407,21 @@ footer{
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<div class="loader"><b class="grad">CR.</b></div>
+<div class="loader" id="loader" aria-label="Loading portfolio">
+  <div class="cipher-card">
+    <div class="cipher-top">
+      <span class="cipher-badge"><span class="cipher-dot"></span>X25519 // E2EE HANDSHAKE</span>
+      <span>AES-GCM</span>
+    </div>
+    <div class="cipher-name" id="cipherName">0x7F9A#ΔλQ2K8</div>
+    <div class="cipher-bar"><div class="cipher-fill" id="cipherFill"></div></div>
+    <div class="cipher-meta">
+      <span class="cipher-status" id="cipherStatus">KEY: 0x0000...0000</span>
+      <span id="cipherPct">000%</span>
+    </div>
+    <div class="cipher-skip">Click anywhere to skip</div>
+  </div>
+</div>
 <div class="glow" aria-hidden="true"></div>
 <button class="top" aria-label="Back to top">↑</button>
 <div id="bar"></div>
@@ -1814,9 +1922,66 @@ tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 const sp=(w,c="",d=0)=>[...w].map((l,i)=>`<span class="ch ${c}" style="animation-delay:${d+i*.04}s">${l}</span>`).join("");
 document.querySelector("h1").innerHTML=sp("Chirag","",.22)+"<br>"+sp("Raut","grad",.48);
 
-const ld=document.querySelector(".loader");
-addEventListener("load",()=>setTimeout(()=>ld.classList.add("done"),220));
-setTimeout(()=>ld.classList.add("done"),1400);
+/* Cryptographic Cipher Decode Pre-Loader */
+(function(){
+  const ld=document.getElementById("loader"),
+        nm=document.getElementById("cipherName"),
+        fl=document.getElementById("cipherFill"),
+        st=document.getElementById("cipherStatus"),
+        pc=document.getElementById("cipherPct");
+  const TARGET="CHIRAG RAUT",GLYPHS="0123456789ABCDEF#$%&λΔΣΩ*+";
+  let finished=false,rafId=null;
+
+  function finishLoader(){
+    if(finished)return;
+    finished=true;
+    if(rafId)cancelAnimationFrame(rafId);
+    ld.classList.add("verified","done");
+    document.body.classList.add("ready");
+  }
+
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    nm.innerHTML=[...TARGET].map(c=>c===" "?" ":`<span class="c-lock">${c}</span>`).join("");
+    fl.style.width="100%";
+    pc.textContent="100%";
+    st.textContent="HANDSHAKE VERIFIED ✓";
+    finishLoader();
+    return;
+  }
+
+  ld.addEventListener("click",finishLoader);
+  const start=performance.now(),DUR=1350;
+  function tick(now){
+    if(finished)return;
+    const raw=Math.min(1,(now-start)/DUR);
+    const p=1-Math.pow(1-raw,2.2);
+    const locked=Math.floor(p*TARGET.length);
+    let html="";
+    for(let i=0;i<TARGET.length;i++){
+      const ch=TARGET[i];
+      if(ch===" "){html+=" ";continue}
+      if(i<locked){html+=`<span class="c-lock">${ch}</span>`}
+      else{html+=`<span class="c-mix">${GLYPHS[(Math.floor(now/42)+i*7)%GLYPHS.length]}</span>`}
+    }
+    nm.innerHTML=html;
+    const pct=Math.round(p*100);
+    fl.style.width=pct+"%";
+    pc.textContent=String(pct).padStart(3,"0")+"%";
+    if(raw<1){
+      const hex=Math.floor(p*65535).toString(16).toUpperCase().padStart(4,"0");
+      const hex2=((Math.floor(now/37)*997)%65535).toString(16).toUpperCase().padStart(4,"0");
+      st.textContent=`KEY: 0x${hex}...${hex2}`;
+      rafId=requestAnimationFrame(tick);
+    }else{
+      nm.innerHTML=[...TARGET].map(c=>c===" "?" ":`<span class="c-lock">${c}</span>`).join("");
+      st.textContent="HANDSHAKE VERIFIED ✓";
+      ld.classList.add("verified");
+      setTimeout(finishLoader,240);
+    }
+  }
+  rafId=requestAnimationFrame(tick);
+  setTimeout(finishLoader,2400);
+})();
 
 const g=document.querySelector(".glow");
 let mx=-999,my=-999;
