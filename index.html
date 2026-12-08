@@ -1275,6 +1275,44 @@ footer{
 .top.show{opacity:1;pointer-events:auto;transform:none}
 .top:hover{transform:translateY(-4px) scale(1.06)}
 
+/* Film-grain texture over everything (premium look) */
+body::after{
+  content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor: dot + lagging ring (desktop only) */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:80;border-radius:50%}
+.cur-dot{width:6px;height:6px;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.cur-ring{width:34px;height:34px;border:1.5px solid color-mix(in srgb,var(--c2) 70%,transparent);
+  transition:width .25s,height .25s,background .25s,border-color .25s}
+.cur-ring.hov{width:58px;height:58px;background:color-mix(in srgb,var(--c1) 10%,transparent);border-color:var(--c1)}
+@media (hover:none){.cur-dot,.cur-ring{display:none}}
+
+/* Mouse-wheel scroll cue at the bottom of the hero */
+.scroll-cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:26px;height:42px;
+  border:2px solid var(--line-strong);border-radius:14px;display:grid;justify-items:start;justify-content:center;
+  padding-top:7px;transition:border-color .2s}
+.scroll-cue:hover{border-color:var(--c1)}
+.scroll-cue span{width:4px;height:8px;border-radius:2px;background:linear-gradient(var(--c1),var(--c3));
+  animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* Big outlined project numbers 01, 02, 03… on each card */
+#cards{counter-reset:pj}
+#cards .card{counter-increment:pj}
+#cards .card-head{padding-right:72px}
+#cards .card-head::after{
+  content:"0" counter(pj);position:absolute;top:20px;right:26px;
+  font-family:var(--font-display);font-size:64px;font-weight:800;line-height:1;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1.2px var(--line-strong);
+  transition:-webkit-text-stroke-color .3s,transform .4s cubic-bezier(.2,.8,.2,1);
+}
+#cards .card:hover .card-head::after{-webkit-text-stroke-color:var(--c1);transform:translateY(-4px) scale(1.06)}
+
+@media (max-width:860px){.scroll-cue{display:none}}
+@media (max-width:420px){.cmd-trigger{display:none}}
+
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:36px;padding:36px 0 56px;min-height:auto}
   .photo{order:-1;width:min(240px,68vw)}
@@ -1370,11 +1408,12 @@ footer{
       <div class="ring" aria-hidden="true"></div>
       <div class="ring-inner" aria-hidden="true"></div>
       <div class="ph">
-        <img src="WhatsApp%20Image%202026-10-22%20at%2011.18.22%20PM.jpeg" alt="Chirag Raut">
+        <img src="chirag.jpg" alt="Chirag Raut">
       </div>
       <div class="chip a"><span class="chip-dot"></span>🧠 ML Engineer</div>
       <div class="chip b"><span class="chip-dot"></span>☕ Java &amp; Flutter</div>
     </div>
+    <a class="scroll-cue" href="#work" aria-label="Scroll to projects"><span></span></a>
   </header>
 </div>
 
@@ -2057,6 +2096,55 @@ copyBtn.onclick=async()=>{
     else if(e.key==="Enter"){e.preventDefault();runItem(activeIdx)}
   });
 })();
+
+/* ===== Upgrade pack ===== */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Custom cursor */
+if(!calm&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const dot=document.createElement("div"),ring=document.createElement("div");
+  dot.className="cur-dot";ring.className="cur-ring";
+  document.body.append(dot,ring);
+  let tx=innerWidth/2,ty=innerHeight/2,rx=tx,ry=ty;
+  addEventListener("pointermove",e=>{
+    tx=e.clientX;ty=e.clientY;
+    dot.style.transform=`translate(${tx}px,${ty}px) translate(-50%,-50%)`;
+  },{passive:true});
+  (function loop(){
+    rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;
+    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener("mouseover",e=>ring.classList.toggle("hov",!!e.target.closest("a,button")));
+}
+
+/* Jelly bounce on each letter of your name when hovered */
+if(!calm){
+  document.querySelectorAll("h1 .ch").forEach(ch=>ch.addEventListener("mouseenter",()=>{
+    ch.animate([
+      {transform:"none"},
+      {transform:"translateY(-18px) rotate(-8deg) scale(1.15)"},
+      {transform:"translateY(4px) scaleY(.9)"},
+      {transform:"none"}
+    ],{duration:650,easing:"cubic-bezier(.2,.8,.2,1)"});
+  }));
+}
+
+/* Hacker-style text scramble on section labels (01 / Selected Work…) */
+if(!calm){
+  const GL="!<>-_\\/[]{}=+*^?#01";
+  const scramble=el=>{
+    const fin=el.textContent;let f=0;
+    (function s(){
+      el.textContent=[...fin].map((c,i)=>i<f/2||c===" "?c:GL[Math.random()*GL.length|0]).join("");
+      if(f++<fin.length*2)requestAnimationFrame(s);else el.textContent=fin;
+    })();
+  };
+  const so=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}
+  }),{threshold:.6});
+  document.querySelectorAll(".kicker").forEach(k=>so.observe(k));
+}
 </script>
 </body>
 </html>
