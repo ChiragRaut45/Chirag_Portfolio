@@ -796,6 +796,42 @@ h2{
 .card-link span{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .card-link:hover span{transform:translate(3px,-3px)}
 
+/* Live demo + More projects */
+.card-links{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap}
+.card-live{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,var(--c1),var(--c2));transition:transform .2s,box-shadow .2s}
+.card-live:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.card-live i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:livePulse 1.8s infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.more{margin-top:84px}
+[hidden]{display:none!important}
+.more-divider{display:flex;align-items:center;gap:16px;margin-bottom:34px;font-family:var(--font-mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+.more-divider::before,.more-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.more-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:-18px 0 28px}
+.more-tools .filters{margin:0}
+.more-search{display:flex;align-items:center;gap:10px;padding:0 16px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);color:var(--mute);transition:border-color .25s,box-shadow .25s}
+.more-search:focus-within{border-color:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 14%,transparent)}
+.more-search svg{width:16px;height:16px;flex:none}
+.more-search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:190px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card.mini{padding:24px;border-radius:20px}
+.card.mini::after{border-radius:20px}
+.card.mini h3{font-size:20px;text-transform:capitalize;word-break:break-word}
+.card.mini .card-head{margin-bottom:10px}
+.card.mini .k{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.card.mini .card-badge{display:inline-flex;align-items:center;gap:7px}
+.card.mini .card-badge i{width:8px;height:8px;border-radius:50%;background:var(--dot,var(--c2))}
+.card.mini .card-actions{margin-top:auto;padding-top:14px}
+.mini-meta{display:flex;gap:14px;font-family:var(--font-mono);font-size:12px;color:var(--mute)}
+.card.mini .card-cover{position:absolute;inset:0;z-index:3;border-radius:20px}
+.card.mini:hover .card-link span{transform:translate(3px,-3px)}
+.card.mini.pop{animation-delay:calc(var(--i,0)*55ms)}
+.card.skel{min-height:190px;animation:skel 1.2s infinite alternate}
+@keyframes skel{to{opacity:.45}}
+.more-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.more-empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:34px 0}
+@media (max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid3{grid-template-columns:1fr}.more-search,.more-search input{width:100%}}
+
 /* Case-Study / Architecture Modal */
 .modal-backdrop{
   position:fixed;
@@ -1437,6 +1473,17 @@ body::after{
       <button data-f="be">Apps &amp; Backend</button>
     </div>
     <div class="grid" id="cards"></div>
+
+    <div id="more" class="more">
+      <div class="more-divider rv"><span>Beyond the featured work</span></div>
+      <p class="kicker rv">More work</p>
+      <h2 class="rv">More on <span class="grad">GitHub</span></h2>
+      <p class="sub rv">A few smaller builds and experiments. The rest live on my profile.</p>
+      <div class="grid3" id="moreGrid"><div class="card mini skel"></div><div class="card mini skel"></div><div class="card mini skel"></div></div>
+      <div class="more-foot">
+        <a class="btn s" href="https://github.com/ChiragRaut45?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a>
+      </div>
+    </div>
   </section>
 
   <section id="skills">
@@ -1548,6 +1595,7 @@ body::after{
     </div>
     <div class="modal-foot">
       <div class="tags" id="mTags"></div>
+      <a class="btn s" id="mLive" href="#" target="_blank" rel="noopener" hidden>Live Demo ↗</a>
       <a class="btn p" id="mRepo" href="#" target="_blank" rel="noopener">View Repository ↗</a>
     </div>
   </div>
@@ -1576,6 +1624,7 @@ const P=[
     wide:1,
     badge:"AI & ML · Multimodal",
     repo:"AuthenticAi",
+    live:"https://tinyurl.com/Authentic-Ai",
     bullets:[
       "4 specialist pipelines: Face Morphing (EfficientNet/Meso-4 fusion), AI-Generated Image (EfficientNet-B1 5-fold ensemble), Audio Deepfake (MFCC + AudioDeepfakeModel), and Video frame fusion",
       "Automatic Haar-cascade face cropping, CUDA GPU acceleration with CPU fallback, and UUID upload cleanup",
@@ -1755,7 +1804,10 @@ document.getElementById("cards").innerHTML=P.map((p,i)=>`
     <div class="tags">${p.tags.map(x=>`<i>${x}</i>`).join("")}</div>
     <div class="card-actions">
       <button class="card-btn" type="button" data-open="${i}">Architecture &amp; Details <span>→</span></button>
-      <a class="card-link" href="https://github.com/ChiragRaut45/${p.repo}" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
+      <span class="card-links">
+        ${p.live?`<a class="card-live" href="${p.live}" target="_blank" rel="noopener"><i></i>Live Demo <span>↗</span></a>`:""}
+        <a class="card-link" href="https://github.com/ChiragRaut45/${p.repo}" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      </span>
     </div>
   </article>
 `).join("");
@@ -1779,6 +1831,7 @@ function openProjectModal(idx){
   `).join("");
   document.getElementById("mTags").innerHTML=p.tags.map(t=>`<i>${t}</i>`).join("");
   document.getElementById("mRepo").href=`https://github.com/ChiragRaut45/${p.repo}`;
+  const ml=document.getElementById("mLive");ml.hidden=!p.live;if(p.live)ml.href=p.live;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
@@ -2095,6 +2148,55 @@ copyBtn.onclick=async()=>{
     else if(e.key==="ArrowUp"){e.preventDefault();if(filtered.length){activeIdx=(activeIdx-1+filtered.length)%filtered.length;render()}}
     else if(e.key==="Enter"){e.preventDefault();runItem(activeIdx)}
   });
+})();
+
+/* More on GitHub: short list. Fill MORE by hand, or leave it empty to load the latest repos from GitHub */
+(async function(){
+  const USER="ChiragRaut45",MAX=3;
+  const MORE=[
+    // {name:"Repo Title",repo:"Exact-Repo-Name",desc:"One line about what it does.",lang:"Python"},
+  ];
+  const grid=document.getElementById("moreGrid");
+  const hide=[...P.map(p=>p.repo),"Chirag_Portfolio",USER].map(n=>n.toLowerCase());
+  const COL={Python:"#3572A5",JavaScript:"#f1e05a",TypeScript:"#3178c6",HTML:"#e34c26",CSS:"#7c5cff","C++":"#f34b7d",C:"#8a8a8a",Java:"#b07219",Dart:"#00B4AB","Jupyter Notebook":"#DA5B0B",Kotlin:"#A97BFF",PHP:"#4F5D95"};
+  let items=MORE.map(m=>({name:m.name||m.repo,desc:m.desc,lang:m.lang,url:"https://github.com/"+USER+"/"+m.repo}));
+  if(!items.length){
+    try{
+      const res=await fetch("https://api.github.com/users/"+USER+"/repos?per_page=100&sort=pushed");
+      if(res.ok){
+        const raw=await res.json();
+        const stat=document.querySelector('.stat b[data-n="12"]');if(stat)stat.dataset.n=raw.length;
+        items=raw.filter(x=>!x.fork&&!hide.includes(x.name.toLowerCase())).slice(0,MAX)
+          .map(x=>({name:x.name.replace(/[-_]+/g," "),desc:x.description,lang:x.language,url:x.html_url}));
+      }
+    }catch(e){}
+  }
+  grid.textContent="";
+  function tilt(el){
+    el.onmousemove=e=>{const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+      el.style.setProperty("--x",x+"px");el.style.setProperty("--y",y+"px");
+      el.style.transform=`perspective(950px) rotateX(${(y/b.height-.5)*-4.5}deg) rotateY(${(x/b.width-.5)*4.5}deg) translateY(-4px)`};
+    el.onmouseleave=()=>el.style.transform="";
+  }
+  function card(o){
+    const c=document.createElement("article");c.className="card mini pop";
+    c.style.setProperty("--dot",COL[o.lang]||"var(--c2)");
+    const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;(parent||c).append(n);return n};
+    const head=el("div","card-head");
+    if(o.lang){const bd=el("span","card-badge",null,head);el("i",null,null,bd);bd.append(o.lang)}
+    el("h3",null,o.name,head);
+    el("p","k",o.desc||"A side project. Open the repository to see the code.",head);
+    const act=el("div","card-actions");
+    el("span","mini-meta","Open source",act);
+    const l=el("span","card-link","GitHub ",act);el("span",null,"↗",l);
+    const cv=el("a","card-cover");cv.href=o.url;cv.target="_blank";cv.rel="noopener";cv.setAttribute("aria-label","Open "+o.name+" on GitHub");
+    tilt(c);grid.append(c);
+  }
+  if(items.length)items.slice(0,MAX).forEach(card);
+  else{
+    card({name:"Browse all repositories",desc:"Smaller projects, experiments and practice builds are on my GitHub profile.",url:"https://github.com/"+USER+"?tab=repositories"});
+    grid.firstChild.style.gridColumn="1/-1";
+  }
 })();
 
 /* ===== Upgrade pack ===== */
