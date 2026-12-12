@@ -1619,26 +1619,28 @@ document.getElementById("mq").innerHTML=[...sk,...sk].map(s=>`<span>${s}</span>`
 const P=[
   {
     title:"AuthenticAI",
-    sub:"Local multimodal synthetic-media analysis",
+    sub:"Cloud-deployed multimodal deepfake & AI-generated media detection platform",
     cat:"ml",
     wide:1,
-    badge:"AI & ML · Multimodal",
+    badge:"AI & ML · Multimodal · Cloud Deployed",
     repo:"AuthenticAi",
     live:"https://tinyurl.com/Authentic-Ai",
-    bullets:[
-      "4 specialist pipelines: Face Morphing (EfficientNet/Meso-4 fusion), AI-Generated Image (EfficientNet-B1 5-fold ensemble), Audio Deepfake (MFCC + AudioDeepfakeModel), and Video frame fusion",
-      "Automatic Haar-cascade face cropping, CUDA GPU acceleration with CPU fallback, and UUID upload cleanup",
-      "Flask REST API (/api/health, /api/predict) with responsive web UI, previews, and confidence/threshold controls"
-    ],
-    tags:["PyTorch","timm","OpenCV","Librosa","Flask"],
+   bullets:[
+  "4 specialist pipelines: Face Morphing (EfficientNet/Meso-4 fusion), AI-Generated Image (EfficientNet-B1 5-fold ensemble), Audio Deepfake (MFCC + AudioDeepfakeModel), and Video frame fusion",
+  "Automatic Haar-cascade face cropping, CUDA GPU acceleration with CPU fallback, and UUID upload cleanup",
+  "Flask REST API (/api/health, /api/predict) with responsive web UI, previews, and confidence/threshold controls",
+  "Docker-containerized application deployed on Microsoft Azure, enabling public access to multimodal deepfake detection through a live web interface"
+],
+    tags:["PyTorch","timm","OpenCV","Librosa","Flask","Docker","Microsoft Azure","REST API"],
     arch:{
-      overview:"A local multimodal synthetic-media analysis Flask application that routes images, audio, and video (up to 100 MB) into dedicated PyTorch/TorchVision/Librosa pipelines and returns calibrated confidence verdicts without sending media to external services.",
+overview:"A cloud-deployed multimodal deepfake and AI-generated media detection platform, containerized using Docker and hosted on Microsoft Azure. The Flask application routes images, audio, and video into dedicated PyTorch/TorchVision/Librosa inference pipelines and returns prediction results with confidence scores through a publicly accessible web interface.",
       flow:[
-        {step:"1. Media Ingest",detail:"Flask UI or POST /api/predict validates image, audio, or video (UUID temp file)"},
-        {step:"2. Preprocess",detail:"Haar-cascade face crop, MFCC extraction (Librosa), or video frame sampling"},
-        {step:"3. Specialist Models",detail:"EfficientNet/Meso-4 fusion, 5-fold EfficientNet-B1, or AudioDeepfakeModel"},
-        {step:"4. Verdict + Cleanup",detail:"Returns confidence, raw score & threshold JSON, then deletes temporary upload"}
-      ],
+  {step:"1. Cloud Access",detail:"User accesses the live web application hosted on Microsoft Azure"},
+  {step:"2. Docker + Flask",detail:"Containerized Flask REST API validates and receives media uploads"},
+  {step:"3. Preprocess",detail:"Haar-cascade face crop, MFCC extraction (Librosa), or video frame sampling"},
+  {step:"4. Specialist Models",detail:"EfficientNet/Meso-4 fusion, 5-fold EfficientNet-B1, or AudioDeepfakeModel"},
+  {step:"5. Verdict + Cleanup",detail:"Returns confidence, raw score & threshold JSON, then deletes temporary upload"}
+],
       highlights:[
         "Face morphing detection via face-cropped EfficientNet / Meso-4 fusion bundle (models/face_cv_v2)",
         "AI-generated image detection using a 5-fold EfficientNet-B1 ensemble with optional TTA",
