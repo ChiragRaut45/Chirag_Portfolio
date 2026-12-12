@@ -1763,6 +1763,7 @@ const P=[
     wide:0,
     badge:"Mobile",
     repo:"Maskify",
+    apk:"https://github.com/ChiragRaut45/Maskify/releases/latest/download/Maskify.apk",
     bullets:[
       "Flutter social app with anonymous character onboarding, communities, posts, comments with roles, and voting",
       "Firebase Auth (Google, Email, Anonymous) and Cloud Firestore for real-time feeds, private communities, and notifications",
@@ -1806,6 +1807,7 @@ document.getElementById("cards").innerHTML=P.map((p,i)=>`
       <button class="card-btn" type="button" data-open="${i}">Architecture &amp; Details <span>→</span></button>
       <span class="card-links">
         ${p.live?`<a class="card-live" href="${p.live}" target="_blank" rel="noopener"><i></i>Live Demo <span>↗</span></a>`:""}
+        ${p.apk?`<a class="card-live" href="${p.apk}">⬇ Download APK</a>`:""}
         <a class="card-link" href="https://github.com/ChiragRaut45/${p.repo}" target="_blank" rel="noopener">GitHub <span>↗</span></a>
       </span>
     </div>
