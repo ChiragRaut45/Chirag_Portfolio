@@ -1474,7 +1474,7 @@ h1 br{display:block}h1{font-size:clamp(52px,7vw,92px)}
 </nav>
 
 <div class="wrap">
-  <div class="masthead"><strong>The Developer’s Gazette</strong><p class="tagline">A Chronicle of Code, Intelligence &amp; Innovation.</p><div class="edition"><span>Personal portfolio / Vol. 01</span><span>Mumbai, India</span><span>AI · Software · Research</span></div></div>
+  <div class="masthead"><strong>The Developer’s Gazette</strong><p class="tagline">A Chronicle of Code, Intelligence &amp; Innovation.</p><div class="edition"><span>Personal portfolio / Vol. 01</span><span>Mumbai, India</span><time id="gazette-date"></time><span>AI · Software · Research</span></div></div>
   <header class="hero">
     <div class="dots" aria-hidden="true"></div>
     <div>
@@ -2341,6 +2341,18 @@ if(!calm){
   }),{threshold:.6});
   document.querySelectorAll(".kicker").forEach(k=>so.observe(k));
 }
+</script>
+<script>
+(() => {
+  const date = document.getElementById('gazette-date');
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+  const updateDate = () => { date.textContent = formatter.format(new Date()); };
+  updateDate();
+  setInterval(updateDate, 30000);
+  document.addEventListener('visibilitychange', updateDate);
+})();
 </script>
 </body>
 </html>
