@@ -736,6 +736,38 @@ h2{
   border-radius:50%;
   background:linear-gradient(135deg,var(--c1),var(--c3));
 }
+/* Optional project metrics — shown only on cards with metric data */
+.project-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:2px 0 20px;
+}
+.project-metric{
+  min-width:0;
+  padding:13px 11px;
+  border-radius:14px;
+  background:color-mix(in srgb,var(--c1) 7%,var(--card));
+  border:1px solid color-mix(in srgb,var(--c1) 20%,var(--line));
+  transition:border-color .25s,transform .25s;
+}
+.project-metric:hover{border-color:var(--c1);transform:translateY(-2px)}
+.project-metric b{
+  display:block;
+  font:800 clamp(22px,2.5vw,32px)/1.1 var(--font-display);
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  margin-bottom:5px;
+}
+.project-metric:first-child b{color:var(--c1)}
+.project-metric span{display:block;font-size:12px;line-height:1.35;color:var(--mute);overflow-wrap:break-word}
+@media (max-width:420px){
+  .project-metrics{gap:6px}
+  .project-metric{padding:10px 7px}
+  .project-metric span{font-size:11px}
+}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .tags i{
   font-style:normal;
@@ -1496,8 +1528,8 @@ body::after{
         <div class="tags"><i>PyTorch</i><i>TorchVision</i><i>timm</i><i>TensorFlow</i><i>OpenCV</i><i>Librosa</i><i>XGBoost</i><i>scikit-learn</i></div>
       </article>
       <article class="card rv">
-        <div class="skill-head"><div class="skill-ico">🔎</div><div><h3>LLMs and retrieval</h3><p class="k">Grounded, local AI assistants</p></div></div>
-        <div class="tags"><i>Llama 3</i><i>Ollama</i><i>RAG</i><i>ChromaDB</i><i>Sentence-Transformers</i><i>PyMuPDF</i><i>Cross-Encoder</i></div>
+        <div class="skill-head"><div class="skill-ico">🔎</div><div><h3>LLMs and retrieval</h3><p class="k">Grounded AI assistants &amp; cloud RAG</p></div></div>
+        <div class="tags"><i>Gemini API</i><i>RAG</i><i>Supabase</i><i>pgvector</i><i>Llama 3</i><i>Ollama</i><i>ChromaDB</i><i>Sentence-Transformers</i><i>PyMuPDF</i><i>Cross-Encoder</i></div>
       </article>
       <article class="card rv">
         <div class="skill-head"><div class="skill-ico">⚙️</div><div><h3>Backend, mobile &amp; web</h3><p class="k">APIs, apps and full-stack systems</p></div></div>
@@ -1505,7 +1537,7 @@ body::after{
       </article>
       <article class="card rv">
         <div class="skill-head"><div class="skill-ico">🗄️</div><div><h3>Data and tools</h3><p class="k">Storage, pipelines and workflow</p></div></div>
-        <div class="tags"><i>Firestore</i><i>MySQL</i><i>MongoDB</i><i>PL/SQL</i><i>PySpark</i><i>Databricks</i><i>Git</i></div>
+        <div class="tags"><i>Firestore</i><i>MySQL</i><i>MongoDB</i><i>PL/SQL</i><i>PySpark</i><i>Databricks</i><i>Git</i><i>Docker</i><i>Microsoft Azure</i><i>GitHub Actions</i></div>
       </article>
     </div>
   </section>
@@ -1613,7 +1645,7 @@ let r=0,c=0,del=false;const T=document.getElementById("typed");
   setTimeout(type,del?36:72);
 })();
 
-const sk=["Python","PyTorch","Java","Flutter","Spring Boot","Firebase","Llama 3","ChromaDB","OpenCV","Librosa","XGBoost","Dart","Flask","React","MongoDB","FastAPI"];
+const sk=["Python","PyTorch","Java","Flutter","Spring Boot","Firebase","Gemini API","Supabase","pgvector","Docker","Microsoft Azure","Llama 3","ChromaDB","OpenCV","Librosa","XGBoost","Dart","Flask","React","MongoDB","FastAPI"];
 document.getElementById("mq").innerHTML=[...sk,...sk].map(s=>`<span>${s}</span>`).join("");
 
 const P=[
@@ -1657,70 +1689,91 @@ overview:"A cloud-deployed multimodal deepfake and AI-generated media detection 
   },
   {
     title:"ShodhSetu",
-    sub:"Framework-free multimodal RAG research assistant",
+    sub:"Cloud-deployed framework-free multimodal RAG research assistant",
     cat:"ml",
     wide:0,
-    badge:"AI & ML · RAG v3",
+    badge:"AI & ML · RAG V4 · Cloud Deployed",
     repo:"ShodhSetu-research-rag-assistant",
-    bullets:[
-      "Custom Python RAG pipeline (no LangChain/agents): PyMuPDF PDF parsing, sentence-transformers & local ChromaDB",
-      "Rule-based Query Classifier (text / table / comparison) + Cross-Encoder Reranker over 20–40 candidate chunks",
-      "Multi-paper diversity balancing for comparison queries and a Citation Validator that flags invented page numbers"
+    live:"https://shodhsetu.agreeableglacier-b33434fb.uaenorth.azurecontainerapps.io",
+    metrics:[
+      {value:"384",label:"Vector dimensions"},
+      {value:"3",label:"Query types"},
+      {value:"24h",label:"Session validity"}
     ],
-    tags:["Llama 3","Ollama","ChromaDB","Cross-Encoder","PyMuPDF"],
+    bullets:[
+      "Built a custom multimodal RAG pipeline for text, tables, metadata and Gemini-powered research figure captions",
+      "Implemented MiniLM embeddings, Supabase pgvector search and cross-encoder reranking for relevant retrieval",
+      "Supports three query types, exact figure matching, multi-paper comparison and source-grounded citation validation",
+      "Deployed Dockerized Flask on Azure with private PDF storage, isolated anonymous sessions and scheduled data cleanup"
+    ],
+    tags:["Gemini API","Supabase","pgvector","Cross-Encoder","PyMuPDF","Flask","Docker","Microsoft Azure"],
     arch:{
-      overview:"A fully explainable, framework-free research paper Q&A assistant (v3) built in pure Python with Ollama (Llama 3) and local ChromaDB, engineered to fix common RAG failure modes on academic PDFs.",
+      overview:"A framework-free multimodal research paper Q&A assistant built in Python, using Gemini for answer generation and figure captioning, Supabase for vector retrieval and private PDF storage, and Azure Container Apps for public web hosting. The custom RAG pipeline keeps retrieval and ranking steps explainable.",
       flow:[
-        {step:"1. Ingest PDFs",detail:"PyMuPDF parses multi-PDFs -> chunking -> sentence-transformers -> ChromaDB"},
-        {step:"2. Classify Query",detail:"Detects text, table metric, or cross-paper comparison intent"},
-        {step:"3. Retrieve & Rerank",detail:"Wide 20–40 chunk vector search -> Cross-Encoder reranking + paper diversity"},
-        {step:"4. Generate & Validate",detail:"Ollama Llama 3 drafts cited answer; Citation Validator flags fake page refs"}
+        {step:"1. Upload & Extract",detail:"Session-scoped PDF upload; extract text, tables, metadata and figures using PyMuPDF, pdfplumber and Gemini"},
+        {step:"2. Embed & Store",detail:"MiniLM 384-dimensional embeddings stored in Supabase pgvector; PDFs in private storage"},
+        {step:"3. Classify & Retrieve",detail:"Detect query intent and retrieve 20–40 candidate chunks within the current session"},
+        {step:"4. Rerank",detail:"Cross-encoder scoring, figure retrieval and multi-paper diversity for comparisons"},
+        {step:"5. Generate & Validate",detail:"Gemini generates grounded answers; citation validator flags unsupported page references"}
       ],
       highlights:[
-        "Intentionally avoids LangChain/agent wrappers so every retrieval & ranking step is transparent",
-        "Comparison queries automatically swap in chunks from secondary papers if top results skew to one PDF",
-        "Flask UI displays detected query-type badge, sources, and any citation validation warnings",
-        "Includes CLI workflow (ingest.py & ask.py) alongside the browser interface"
+        "Custom Python pipeline without LangChain or agent frameworks",
+        "Multimodal PDF extraction with table and figure-aware retrieval",
+        "Anonymous session isolation, private PDF storage and 24-hour session expiry with scheduled cleanup",
+        "Docker image hosted on GitHub Container Registry and deployed to Azure Container Apps",
+        "Flask UI displays query type, sources and citation validation warnings"
       ],
-      modTitle:"Pipeline Modules",
+      modTitle:"Pipeline & Cloud Modules",
       modules:[
-        {code:"backend/retrieval/query_classifier.py",desc:"Classifies user prompts into text, table, or comparison query strategies"},
-        {code:"backend/retrieval/reranker.py",desc:"Cross-encoder rescoring to surface truly relevant chunks from candidate pool"},
-        {code:"backend/generation/validator.py",desc:"Verifies every cited page number exists in retrieved context before display"}
+        {code:"backend/ingest.py",desc:"Extracts and embeds text, tables, metadata and figures"},
+        {code:"backend/vectorstore/supabase_client.py",desc:"Session-scoped pgvector retrieval and document management"},
+        {code:"backend/retrieval/",desc:"Query classification, cross-encoder reranking and paper diversity"},
+        {code:"backend/generation/",desc:"Gemini generation, rate limiting and citation validation"},
+        {code:"Docker / GHCR / Azure",desc:"Container packaging, image registry and cloud hosting"}
       ]
     }
   },
   {
     title:"MediGuard AI",
-    sub:"Disease risk prediction from blood panels",
+    sub:"AI-powered healthcare risk prediction & early screening system",
     cat:"ml",
     wide:0,
-    badge:"AI & ML",
+    badge:"AI & ML · Healthcare",
     repo:"MediGuard-AI",
-    bullets:[
-      "Predicts risk across five diseases from 24 blood test parameters",
-      "Tuned XGBoost classifier selected after multi-model benchmarking",
-      "Extracts biomarkers directly from uploaded PDF lab reports via Flask"
+    metrics:[
+      {value:"96%",label:"Model accuracy"},
+      {value:"5",label:"Diseases"},
+      {value:"24",label:"Blood parameters"}
     ],
-    tags:["XGBoost","scikit-learn","Flask","Python"],
+    bullets:[
+      "Developed an ML-based disease risk screening system using 24 blood test parameters across five conditions",
+      "Implemented clinical data preprocessing, missing-value imputation and feature scaling",
+      "Benchmarked Logistic Regression, Random Forest and XGBoost, achieving 96% reported model accuracy with optimized XGBoost",
+      "Built a Flask web application for real-time risk predictions through manual input and automated PDF lab report parsing"
+    ],
+    tags:["Python","XGBoost","scikit-learn","Pandas","Flask","Machine Learning"],
     arch:{
-      overview:"An end-to-end clinical risk-screening web app that parses structured biomarker values from uploaded PDF blood test reports and runs a tuned XGBoost model to estimate risk across five conditions.",
+      overview:"An end-to-end healthcare risk-screening project that accepts blood test values through manual entry or PDF lab reports and estimates risk across five conditions using 24 biomarkers. Optimized XGBoost achieved 96% reported model accuracy during project evaluation. This is a screening prototype, not a clinically validated diagnostic tool.",
       flow:[
-        {step:"1. PDF Upload",detail:"User uploads lab report PDF to Flask backend"},
-        {step:"2. Feature Parsing",detail:"Extracts & normalizes 24 blood test biomarkers"},
-        {step:"3. XGBoost Inference",detail:"Tuned gradient-boosted classifier evaluates 5 disease targets"},
-        {step:"4. Risk Dashboard",detail:"Displays condition-level predictions and biomarker overview"}
+        {step:"1. Input & Extract",detail:"Manual biomarker entry or automated parsing of uploaded PDF lab reports"},
+        {step:"2. Preprocess",detail:"Prepare 24 blood test features, handle missing values and scale features"},
+        {step:"3. Model Evaluation",detail:"Benchmark Logistic Regression, Random Forest and XGBoost; select tuned XGBoost"},
+        {step:"4. Predict Risk",detail:"Run the selected model to estimate risk across five conditions"},
+        {step:"5. Present Results",detail:"Flask interface displays real-time screening predictions and biomarker overview"}
       ],
       highlights:[
-        "Benchmarked multiple scikit-learn & ensemble baselines before tuning XGBoost",
-        "Automated PDF parsing eliminates manual entry of 24 lab parameters",
-        "Clean Flask web interface for rapid screening and interpretation"
+        "24 blood test parameters used for five-disease risk prediction",
+        "Data cleaning, missing-value imputation and feature scaling",
+        "Compared three machine learning algorithms; optimized XGBoost achieved 96% reported model accuracy",
+        "Supports manual input and automated PDF report parsing through a Flask web interface"
       ],
-      modTitle:"Core Components",
+      modTitle:"ML Pipeline & Components",
       modules:[
-        {code:"PDF Lab Parser",desc:"Extracts 24 blood test parameters from uploaded lab report PDFs"},
-        {code:"XGBoost Classifier",desc:"Multi-disease prediction pipeline trained and tuned on tabular medical features"},
-        {code:"Flask Web App",desc:"Handles file upload, preprocessing, and risk score rendering"}
+        {code:"Input & PDF Lab Parser",desc:"Collects and extracts 24 blood test parameters from manual entry or lab reports"},
+        {code:"Data Preprocessing",desc:"Prepares clinical features, imputes missing values and scales inputs"},
+        {code:"Model Benchmarking",desc:"Compares Logistic Regression, Random Forest and XGBoost"},
+        {code:"Optimized XGBoost",desc:"Selected prediction model for five-disease risk screening"},
+        {code:"Flask Web App",desc:"Handles inputs and renders real-time screening predictions"}
       ]
     }
   },
@@ -1803,6 +1856,7 @@ document.getElementById("cards").innerHTML=P.map((p,i)=>`
       <h3>${p.title}</h3>
       <p class="k">${p.sub}</p>
     </div>
+    ${p.metrics?.length?`<div class="project-metrics" aria-label="Project metrics">${p.metrics.map(m=>`<div class="project-metric"><b>${m.value}</b><span>${m.label}</span></div>`).join("")}</div>`:""}
     <ul>${p.bullets.map(x=>`<li>${x}</li>`).join("")}</ul>
     <div class="tags">${p.tags.map(x=>`<i>${x}</i>`).join("")}</div>
     <div class="card-actions">
