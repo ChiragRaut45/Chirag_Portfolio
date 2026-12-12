@@ -1431,6 +1431,19 @@ h1 br{display:block}h1{font-size:clamp(52px,7vw,92px)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.photo{order:0;justify-self:center;max-width:300px}.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}}
 @media(max-width:560px){nav .wrap{height:auto;min-height:58px;flex-wrap:wrap;gap:4px;padding-block:8px}nav .links{flex-wrap:wrap;gap:0}nav .links a{padding:6px 7px}.edition{flex-wrap:wrap;justify-content:center;gap:8px 16px}.wrap{padding-inline:16px}.masthead strong{font-size:clamp(32px,9vw,52px)}.hero{padding-top:26px}.card,.card.mini{padding:18px}.project-metric{padding:8px 5px}.project-metric b{font-size:23px}.role{font-size:23px}}
 
+
+/* Final hero portrait and name corrections */
+.hero h1{font-size:clamp(48px,6.1vw,84px);line-height:1.06;letter-spacing:-.055em;color:var(--ink);overflow:visible}
+.hero h1 .surname{color:var(--ink);display:inline-block;opacity:1;-webkit-text-fill-color:var(--ink)}
+.hero .role{margin-top:18px}
+.hero .photo{max-width:365px;aspect-ratio:4/4.6;align-self:center}
+.hero .ph img{filter:brightness(1.09) contrast(1.02) saturate(.95);object-fit:cover;object-position:50% 25%;transform:scale(1.88);transform-origin:52.5% 36%}
+.hero .photo:hover .ph img{transform:scale(1.92)}
+@media(max-width:860px){.hero .photo{max-width:300px}.hero h1{font-size:clamp(44px,9vw,76px)}}
+
+/* Restore original name entrance and per-letter hover bounce */
+.hero h1 .name-word{display:inline-block;white-space:nowrap}
+.hero h1 .ch{color:var(--ink);-webkit-text-fill-color:var(--ink);background:none}
 </style>
 </head>
 <body>
@@ -1467,7 +1480,7 @@ h1 br{display:block}h1{font-size:clamp(52px,7vw,92px)}
     <div>
 <div class="status-pill hero-enter d1"><span class="status-dot"></span>Open to AI/ML &amp; Software Engineering Roles</div>
       <p class="hi hero-enter d2">Hi, I’m</p>
-      <h1>Chirag<br><span class="grad">Raut</span></h1>
+      <h1>Chirag <span class="surname">Raut</span></h1>
       <p class="role hero-enter d3">I build <b class="grad" id="typed"></b><span class="cursor"></span></p>
       <p class="lead hero-enter d4">MCA student at Sardar Patel Institute of Technology, Mumbai, working on deepfake detection, retrieval systems, encrypted mobile apps and the backends that power them.</p>
       <div class="btns hero-enter d5">
@@ -1985,7 +1998,7 @@ addEventListener("scroll",()=>{
 tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
 const sp=(w,c="",d=0)=>[...w].map((l,i)=>`<span class="ch ${c}" style="animation-delay:${d+i*.04}s">${l}</span>`).join("");
-document.querySelector("h1").innerHTML=sp("Chirag","",.22)+"<br>"+sp("Raut","grad",.48);
+document.querySelector("h1").innerHTML='<span class="name-word">'+sp("Chirag","",.22)+'</span> <span class="name-word surname">'+sp("Raut","",.48)+'</span>';
 
 const ld=document.querySelector(".loader");
 addEventListener("load",()=>setTimeout(()=>ld.classList.add("done"),220));
