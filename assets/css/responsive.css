@@ -1,0 +1,32 @@
+/* Breakpoints and reduced-motion baseline */
+@media (max-width:860px){.scroll-cue{display:none}}
+@media (max-width:420px){.cmd-trigger{display:none}}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:36px 0 56px;min-height:auto}
+  .photo{order:-1;width:min(240px,68vw)}
+  .chip{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);margin-bottom:68px}
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  section{padding:72px 0}
+}
+@media (max-width:680px){
+  .modal{padding:22px;border-radius:22px}
+  .modal-cols{grid-template-columns:1fr}
+  .arch-arrow{display:none}
+}
+@media (max-width:560px){
+  nav .links a{padding:6px 9px;font-size:13px}
+  .tog{margin-left:4px;width:34px;height:34px}
+  .cmd-trigger span{display:none}
+  .cmd-trigger{padding:6px 8px;margin-left:2px}
+  .tl{padding-left:24px;margin-left:6px}
+  .ti{padding:18px}
+  .ti::before{left:-32px;top:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.ch,.hero-enter{opacity:1;transform:none}
+  #fx{display:none}
+}

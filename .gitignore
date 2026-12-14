@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local caches and environment files
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/

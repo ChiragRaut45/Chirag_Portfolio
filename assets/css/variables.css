@@ -1,0 +1,65 @@
+/* Theme tokens and CSS custom properties */
+@property --angle{
+  syntax:"<angle>";
+  initial-value:0deg;
+  inherits:false;
+}
+:root{
+  --bg:#F5F7FF;
+  --bg-elev:#FFFFFF;
+  --card:rgba(255,255,255,0.78);
+  --card-solid:#FFFFFF;
+  --ink:#0D1326;
+  --mute:#515E7B;
+  --line:rgba(15,23,42,0.08);
+  --line-strong:rgba(15,23,42,0.16);
+  --c1:#06B6D4;
+  --c2:#7C3AED;
+  --c3:#EC4899;
+  --ok:#10B981;
+  --shadow:0 22px 52px -24px rgba(15,23,42,0.16),0 4px 14px -4px rgba(15,23,42,0.06);
+  --shadow-hover:0 30px 68px -20px rgba(6,182,212,0.24),0 10px 24px -6px rgba(124,58,237,0.18);
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#050816;
+    --bg-elev:#0B1126;
+    --card:rgba(14,21,46,0.68);
+    --card-solid:#0F1733;
+    --ink:#F1F5FF;
+    --mute:#97A6CC;
+    --line:rgba(148,163,216,0.13);
+    --line-strong:rgba(148,163,216,0.26);
+    --c1:#38BDF8;
+    --c2:#A78BFA;
+    --c3:#F472B6;
+    --ok:#34D399;
+    --shadow:0 26px 64px -24px rgba(0,0,0,0.72),inset 0 1px 0 rgba(255,255,255,0.06);
+    --shadow-hover:0 32px 76px -18px rgba(56,189,248,0.24),0 10px 30px -8px rgba(167,139,250,0.22),inset 0 1px 0 rgba(255,255,255,0.12);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#050816;
+  --bg-elev:#0B1126;
+  --card:rgba(14,21,46,0.68);
+  --card-solid:#0F1733;
+  --ink:#F1F5FF;
+  --mute:#97A6CC;
+  --line:rgba(148,163,216,0.13);
+  --line-strong:rgba(148,163,216,0.26);
+  --c1:#38BDF8;
+  --c2:#A78BFA;
+  --c3:#F472B6;
+  --ok:#34D399;
+  --shadow:0 26px 64px -24px rgba(0,0,0,0.72),inset 0 1px 0 rgba(255,255,255,0.06);
+  --shadow-hover:0 32px 76px -18px rgba(56,189,248,0.24),0 10px 30px -8px rgba(167,139,250,0.22),inset 0 1px 0 rgba(255,255,255,0.12);
+  color-scheme:dark;
+}

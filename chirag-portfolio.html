@@ -293,7 +293,9 @@ nav .links a.active{
   opacity:0;
   transform:translateY(22px);
   animation:heroIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-play-state:paused;
 }
+body.ready .hero-enter,body.ready .ch{animation-play-state:running}
 .d1{animation-delay:.12s}
 .d2{animation-delay:.22s}
 .d3{animation-delay:.58s}
@@ -1235,10 +1237,127 @@ footer{
   border-top:1px solid var(--line);
 }
 
-/* Reveal, Glow, Top */
+/* Reveal, Loader, Glow, Top */
 .rv{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .75s ease-out,transform .8s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+.loader{
+  position:fixed;inset:0;z-index:55;
+  background:var(--bg);
+  display:grid;place-items:center;
+  padding:28px;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .85s cubic-bezier(.77,0,.175,1),visibility .85s;
+}
+.loader-aurora{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(620px 420px at 72% 28%,color-mix(in srgb,var(--c1) 20%,transparent),transparent 70%),
+    radial-gradient(580px 420px at 28% 72%,color-mix(in srgb,var(--c2) 20%,transparent),transparent 70%);
+  animation:breathe 4s ease-in-out infinite;
+}
+.loader-center{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .45s ease;
+}
+.loader.done .loader-center{opacity:0;transform:translateY(-28px) scale(.96)}
+.loader-ring-wrap{
+  position:relative;
+  width:116px;height:116px;
+  display:grid;place-items:center;
+  margin-bottom:26px;
+}
+.loader-svg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  transform:rotate(-90deg);
+}
+.loader-track{
+  fill:none;
+  stroke:var(--line);
+  stroke-width:2.5;
+}
+.loader-arc{
+  fill:none;
+  stroke:url(#loaderGrad);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-dasharray:326.7;
+  stroke-dashoffset:326.7;
+  filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c1) 60%,transparent));
+}
+.loader-mono{
+  font-family:var(--font-display);
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-.05em;
+}
+.loader-mask{overflow:hidden}
+.loader-title{
+  font-family:var(--font-display);
+  font-size:clamp(28px,5vw,44px);
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin:0;
+  transform:translateY(105%);
+  animation:slideMask .85s cubic-bezier(.16,1,.3,1) .12s forwards;
+}
+.loader-tag{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--mute);
+  margin:10px 0 0;
+  opacity:0;
+  transform:translateY(10px);
+  animation:heroIn .7s cubic-bezier(.16,1,.3,1) .35s forwards;
+}
+@keyframes slideMask{to{transform:none}}
+.loader-foot{
+  position:absolute;
+  left:28px;right:28px;bottom:26px;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  pointer-events:none;
+  transition:opacity .35s ease;
+}
+.loader.done .loader-foot{opacity:0}
+.loader-label{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--mute);
+}
+.loader-num{
+  font-family:var(--font-display);
+  font-size:clamp(48px,8vw,86px);
+  font-weight:800;
+  line-height:.85;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+  opacity:.9;
+}
+.loader-line{
+  position:absolute;
+  left:0;bottom:0;
+  height:3px;width:0%;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  box-shadow:0 0 18px color-mix(in srgb,var(--c1) 75%,transparent);
+}
+.loader.done{transform:translateY(-102%);visibility:hidden;pointer-events:none}
 .glow{
   position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;
   pointer-events:none;z-index:-1;transform:translate(-50%,-50%);
@@ -1246,7 +1365,7 @@ footer{
   transition:left .1s ease-out,top .1s ease-out;
 }
 @media (hover:none){.glow{display:none}}
-.ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(7deg);animation:up .75s cubic-bezier(.16,1,.3,1) forwards}
+.ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(7deg);animation:up .75s cubic-bezier(.16,1,.3,1) forwards;animation-play-state:paused}
 @keyframes up{to{opacity:1;transform:none}}
 .top{
   position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));
@@ -1298,6 +1417,32 @@ footer{
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
+<div class="loader" id="loader" aria-label="Loading portfolio">
+  <div class="loader-aurora" aria-hidden="true"></div>
+  <div class="loader-center">
+    <div class="loader-ring-wrap">
+      <svg class="loader-svg" viewBox="0 0 116 116" aria-hidden="true">
+        <defs>
+          <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--c1)"/>
+            <stop offset="55%" stop-color="var(--c2)"/>
+            <stop offset="100%" stop-color="var(--c3)"/>
+          </linearGradient>
+        </defs>
+        <circle class="loader-track" cx="58" cy="58" r="52"/>
+        <circle class="loader-arc" id="loaderArc" cx="58" cy="58" r="52"/>
+      </svg>
+      <span class="loader-mono grad">CR.</span>
+    </div>
+    <div class="loader-mask"><p class="loader-title">Chirag Raut</p></div>
+    <p class="loader-tag">AI / ML · Systems · Mobile</p>
+  </div>
+  <div class="loader-foot">
+    <span class="loader-label">Portfolio · 2026</span>
+    <span class="loader-num grad" id="loaderNum">00</span>
+  </div>
+  <div class="loader-line" id="loaderLine"></div>
+</div>
 <div class="glow" aria-hidden="true"></div>
 <button class="top" aria-label="Back to top">↑</button>
 <div id="bar"></div>
@@ -1797,6 +1942,50 @@ tp.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
 const sp=(w,c="",d=0)=>[...w].map((l,i)=>`<span class="ch ${c}" style="animation-delay:${d+i*.04}s">${l}</span>`).join("");
 document.querySelector("h1").innerHTML=sp("Chirag","",.22)+"<br>"+sp("Raut","grad",.48);
+
+/* Editorial Orbital Ring + Curtain Veil Pre-Loader */
+(function(){
+  const ld=document.getElementById("loader"),
+        arc=document.getElementById("loaderArc"),
+        num=document.getElementById("loaderNum"),
+        line=document.getElementById("loaderLine");
+  const CIRC=326.7;
+  let finished=false,rafId=null;
+
+  function finishLoader(){
+    if(finished)return;
+    finished=true;
+    if(rafId)cancelAnimationFrame(rafId);
+    arc.style.strokeDashoffset="0";
+    line.style.width="100%";
+    num.textContent="100";
+    ld.classList.add("done");
+    document.body.classList.add("ready");
+  }
+
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    finishLoader();
+    return;
+  }
+
+  ld.addEventListener("click",finishLoader);
+  const start=performance.now(),DUR=1350;
+  function tick(now){
+    if(finished)return;
+    const raw=Math.min(1,(now-start)/DUR);
+    const p=1-Math.pow(1-raw,2.4);
+    arc.style.strokeDashoffset=(CIRC*(1-p)).toFixed(2);
+    line.style.width=(p*100).toFixed(2)+"%";
+    num.textContent=String(Math.round(p*100)).padStart(2,"0");
+    if(raw<1){
+      rafId=requestAnimationFrame(tick);
+    }else{
+      setTimeout(finishLoader,180);
+    }
+  }
+  rafId=requestAnimationFrame(tick);
+  setTimeout(finishLoader,2200);
+})();
 
 const g=document.querySelector(".glow");
 let mx=-999,my=-999;

@@ -1,0 +1,380 @@
+[
+  {
+    "title": "AuthenticAI",
+    "sub": "Cloud-deployed multimodal deepfake & AI-generated media detection platform",
+    "cat": "ml",
+    "wide": 1,
+    "badge": "AI & ML · Multimodal · Cloud Deployed",
+    "repo": "AuthenticAi",
+    "live": "https://tinyurl.com/Authentic-Ai",
+    "bullets": [
+      "4 specialist pipelines: Face Morphing (EfficientNet/Meso-4 fusion), AI-Generated Image (EfficientNet-B1 5-fold ensemble), Audio Deepfake (MFCC + AudioDeepfakeModel), and Video frame fusion",
+      "Automatic Haar-cascade face cropping, CUDA GPU acceleration with CPU fallback, and UUID upload cleanup",
+      "Flask REST API (/api/health, /api/predict) with responsive web UI, previews, and confidence/threshold controls",
+      "Docker-containerized application deployed on Microsoft Azure, enabling public access to multimodal deepfake detection through a live web interface"
+    ],
+    "tags": [
+      "PyTorch",
+      "timm",
+      "OpenCV",
+      "Librosa",
+      "Flask",
+      "Docker",
+      "Microsoft Azure",
+      "REST API"
+    ],
+    "arch": {
+      "overview": "A cloud-deployed multimodal deepfake and AI-generated media detection platform, containerized using Docker and hosted on Microsoft Azure. The Flask application routes images, audio, and video into dedicated PyTorch/TorchVision/Librosa inference pipelines and returns prediction results with confidence scores through a publicly accessible web interface.",
+      "flow": [
+        {
+          "step": "1. Cloud Access",
+          "detail": "User accesses the live web application hosted on Microsoft Azure"
+        },
+        {
+          "step": "2. Docker + Flask",
+          "detail": "Containerized Flask REST API validates and receives media uploads"
+        },
+        {
+          "step": "3. Preprocess",
+          "detail": "Haar-cascade face crop, MFCC extraction (Librosa), or video frame sampling"
+        },
+        {
+          "step": "4. Specialist Models",
+          "detail": "EfficientNet/Meso-4 fusion, 5-fold EfficientNet-B1, or AudioDeepfakeModel"
+        },
+        {
+          "step": "5. Verdict + Cleanup",
+          "detail": "Returns confidence, raw score & threshold JSON, then deletes temporary upload"
+        }
+      ],
+      "highlights": [
+        "Face morphing detection via face-cropped EfficientNet / Meso-4 fusion bundle (models/face_cv_v2)",
+        "AI-generated image detection using a 5-fold EfficientNet-B1 ensemble with optional TTA",
+        "Audio deepfake classification using MFCC features and custom AudioDeepfakeModel",
+        "Video pipeline combines frame sampling with weighted fusion across image detectors"
+      ],
+      "modTitle": "Endpoints & Structure",
+      "modules": [
+        {
+          "code": "GET /api/health",
+          "desc": "Reports CUDA/CPU device and loaded status for face, audio, AI-image & Haar detector"
+        },
+        {
+          "code": "POST /api/predict",
+          "desc": "Runs face_morph, ai_generated, audio, or video pipeline with custom threshold & TTA"
+        },
+        {
+          "code": "src/model.py & app.py",
+          "desc": "AudioDeepfakeModel definition, ensemble config, and cleanup inference routes"
+        }
+      ]
+    }
+  },
+  {
+    "title": "ShodhSetu",
+    "sub": "Cloud-deployed framework-free multimodal RAG research assistant",
+    "cat": "ml",
+    "wide": 0,
+    "badge": "AI & ML · RAG V4 · Cloud Deployed",
+    "repo": "ShodhSetu-research-rag-assistant",
+    "live": "https://shodhsetu.agreeableglacier-b33434fb.uaenorth.azurecontainerapps.io",
+    "metrics": [
+      {
+        "value": "384",
+        "label": "Vector dimensions"
+      },
+      {
+        "value": "3",
+        "label": "Query types"
+      },
+      {
+        "value": "24h",
+        "label": "Session validity"
+      }
+    ],
+    "bullets": [
+      "Built a custom multimodal RAG pipeline for text, tables, metadata and Gemini-powered research figure captions",
+      "Implemented MiniLM embeddings, Supabase pgvector search and cross-encoder reranking for relevant retrieval",
+      "Supports three query types, exact figure matching, multi-paper comparison and source-grounded citation validation",
+      "Deployed Dockerized Flask on Azure with private PDF storage, isolated anonymous sessions and scheduled data cleanup"
+    ],
+    "tags": [
+      "Gemini API",
+      "Supabase",
+      "pgvector",
+      "Cross-Encoder",
+      "PyMuPDF",
+      "Flask",
+      "Docker",
+      "Microsoft Azure"
+    ],
+    "arch": {
+      "overview": "A framework-free multimodal research paper Q&A assistant built in Python, using Gemini for answer generation and figure captioning, Supabase for vector retrieval and private PDF storage, and Azure Container Apps for public web hosting. The custom RAG pipeline keeps retrieval and ranking steps explainable.",
+      "flow": [
+        {
+          "step": "1. Upload & Extract",
+          "detail": "Session-scoped PDF upload; extract text, tables, metadata and figures using PyMuPDF, pdfplumber and Gemini"
+        },
+        {
+          "step": "2. Embed & Store",
+          "detail": "MiniLM 384-dimensional embeddings stored in Supabase pgvector; PDFs in private storage"
+        },
+        {
+          "step": "3. Classify & Retrieve",
+          "detail": "Detect query intent and retrieve 20–40 candidate chunks within the current session"
+        },
+        {
+          "step": "4. Rerank",
+          "detail": "Cross-encoder scoring, figure retrieval and multi-paper diversity for comparisons"
+        },
+        {
+          "step": "5. Generate & Validate",
+          "detail": "Gemini generates grounded answers; citation validator flags unsupported page references"
+        }
+      ],
+      "highlights": [
+        "Custom Python pipeline without LangChain or agent frameworks",
+        "Multimodal PDF extraction with table and figure-aware retrieval",
+        "Anonymous session isolation, private PDF storage and 24-hour session expiry with scheduled cleanup",
+        "Docker image hosted on GitHub Container Registry and deployed to Azure Container Apps",
+        "Flask UI displays query type, sources and citation validation warnings"
+      ],
+      "modTitle": "Pipeline & Cloud Modules",
+      "modules": [
+        {
+          "code": "backend/ingest.py",
+          "desc": "Extracts and embeds text, tables, metadata and figures"
+        },
+        {
+          "code": "backend/vectorstore/supabase_client.py",
+          "desc": "Session-scoped pgvector retrieval and document management"
+        },
+        {
+          "code": "backend/retrieval/",
+          "desc": "Query classification, cross-encoder reranking and paper diversity"
+        },
+        {
+          "code": "backend/generation/",
+          "desc": "Gemini generation, rate limiting and citation validation"
+        },
+        {
+          "code": "Docker / GHCR / Azure",
+          "desc": "Container packaging, image registry and cloud hosting"
+        }
+      ]
+    }
+  },
+  {
+    "title": "MediGuard AI",
+    "sub": "AI-powered healthcare risk prediction & early screening system",
+    "cat": "ml",
+    "wide": 0,
+    "badge": "AI & ML · Healthcare",
+    "repo": "MediGuard-AI",
+    "metrics": [
+      {
+        "value": "96%",
+        "label": "Model accuracy"
+      },
+      {
+        "value": "5",
+        "label": "Diseases"
+      },
+      {
+        "value": "24",
+        "label": "Blood parameters"
+      }
+    ],
+    "bullets": [
+      "Developed an ML-based disease risk screening system using 24 blood test parameters across five conditions",
+      "Implemented clinical data preprocessing, missing-value imputation and feature scaling",
+      "Benchmarked Logistic Regression, Random Forest and XGBoost, achieving 96% reported model accuracy with optimized XGBoost",
+      "Built a Flask web application for real-time risk predictions through manual input and automated PDF lab report parsing"
+    ],
+    "tags": [
+      "Python",
+      "XGBoost",
+      "scikit-learn",
+      "Pandas",
+      "Flask",
+      "Machine Learning"
+    ],
+    "arch": {
+      "overview": "An end-to-end healthcare risk-screening project that accepts blood test values through manual entry or PDF lab reports and estimates risk across five conditions using 24 biomarkers. Optimized XGBoost achieved 96% reported model accuracy during project evaluation. This is a screening prototype, not a clinically validated diagnostic tool.",
+      "flow": [
+        {
+          "step": "1. Input & Extract",
+          "detail": "Manual biomarker entry or automated parsing of uploaded PDF lab reports"
+        },
+        {
+          "step": "2. Preprocess",
+          "detail": "Prepare 24 blood test features, handle missing values and scale features"
+        },
+        {
+          "step": "3. Model Evaluation",
+          "detail": "Benchmark Logistic Regression, Random Forest and XGBoost; select tuned XGBoost"
+        },
+        {
+          "step": "4. Predict Risk",
+          "detail": "Run the selected model to estimate risk across five conditions"
+        },
+        {
+          "step": "5. Present Results",
+          "detail": "Flask interface displays real-time screening predictions and biomarker overview"
+        }
+      ],
+      "highlights": [
+        "24 blood test parameters used for five-disease risk prediction",
+        "Data cleaning, missing-value imputation and feature scaling",
+        "Compared three machine learning algorithms; optimized XGBoost achieved 96% reported model accuracy",
+        "Supports manual input and automated PDF report parsing through a Flask web interface"
+      ],
+      "modTitle": "ML Pipeline & Components",
+      "modules": [
+        {
+          "code": "Input & PDF Lab Parser",
+          "desc": "Collects and extracts 24 blood test parameters from manual entry or lab reports"
+        },
+        {
+          "code": "Data Preprocessing",
+          "desc": "Prepares clinical features, imputes missing values and scales inputs"
+        },
+        {
+          "code": "Model Benchmarking",
+          "desc": "Compares Logistic Regression, Random Forest and XGBoost"
+        },
+        {
+          "code": "Optimized XGBoost",
+          "desc": "Selected prediction model for five-disease risk screening"
+        },
+        {
+          "code": "Flask Web App",
+          "desc": "Handles inputs and renders real-time screening predictions"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Placement Portal",
+    "sub": "Internship and placement management",
+    "cat": "be",
+    "wide": 0,
+    "badge": "Backend",
+    "repo": "Internship-Placement-Management-System",
+    "bullets": [
+      "Role-based dashboards and access control for students, recruiters, and admins",
+      "RESTful APIs for job postings, application tracking, and resume uploads",
+      "Optimized MongoDB queries for responsive campus recruitment workflows"
+    ],
+    "tags": [
+      "Spring Boot",
+      "Java",
+      "MongoDB",
+      "REST"
+    ],
+    "arch": {
+      "overview": "A full-stack campus recruitment platform built with Spring Boot and MongoDB, separating workflows across three dedicated portals for students, recruiters, and placement administrators.",
+      "flow": [
+        {
+          "step": "1. Role Auth",
+          "detail": "Students, recruiters & admins authenticate into scoped dashboards"
+        },
+        {
+          "step": "2. REST API Layer",
+          "detail": "Spring Boot controllers validate postings, applications & resumes"
+        },
+        {
+          "step": "3. MongoDB Store",
+          "detail": "Indexed document queries for jobs, profiles & application states"
+        },
+        {
+          "step": "4. Live Tracking",
+          "detail": "Real-time status updates across hiring stages"
+        }
+      ],
+      "highlights": [
+        "3 distinct role experiences: Student, Recruiter, and Placement Admin",
+        "RESTful backend architecture handling job drives, applications, and resume uploads",
+        "Optimized MongoDB query patterns for low-latency filtering and dashboard loads"
+      ],
+      "modTitle": "System Layers",
+      "modules": [
+        {
+          "code": "Role Dashboards",
+          "desc": "Dedicated views and permissions for Students, Recruiters, and Admins"
+        },
+        {
+          "code": "Spring Boot REST APIs",
+          "desc": "Endpoints for drive creation, candidate applications, and resume handling"
+        },
+        {
+          "code": "MongoDB Collections",
+          "desc": "Indexed schemas for user profiles, job postings, and application states"
+        }
+      ]
+    }
+  },
+  {
+    "title": "Maskify",
+    "sub": "Anonymous social networking & E2EE chat",
+    "cat": "be",
+    "wide": 0,
+    "badge": "Mobile",
+    "repo": "Maskify",
+    "apk": "https://github.com/ChiragRaut45/Maskify/releases/latest/download/Maskify.apk",
+    "bullets": [
+      "Flutter social app with anonymous character onboarding, communities, posts, comments with roles, and voting",
+      "Firebase Auth (Google, Email, Anonymous) and Cloud Firestore for real-time feeds, private communities, and notifications",
+      "On-device end-to-end encrypted 1-to-1 messaging using X25519 key exchange, HKDF, AES-GCM, and Provider state"
+    ],
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Firestore",
+      "AES-GCM"
+    ],
+    "arch": {
+      "overview": "A Flutter & Firebase anonymous social networking app (UnhingedTheme) where users adopt generated personas and custom avatars to join communities, debate posts, and exchange device-encrypted direct messages.",
+      "flow": [
+        {
+          "step": "1. Persona Onboarding",
+          "detail": "Google/Email/Anon Auth -> pick generated username & custom-drawn avatar"
+        },
+        {
+          "step": "2. Real-Time Social",
+          "detail": "Firestore streams posts (Opinion/Rant/Question), votes, nested comments & communities"
+        },
+        {
+          "step": "3. X25519 + HKDF",
+          "detail": "Publishes public key; derives shared secret & per-chat AES key"
+        },
+        {
+          "step": "4. AES-GCM Chat",
+          "detail": "Encrypts DMs on-device; private keys stay in flutter_secure_storage"
+        }
+      ],
+      "highlights": [
+        "Custom character avatars (Ghost, Ninja, Hacker, Oni, Cipher, etc.) and auto-generated personas",
+        "Public & private communities with admin join-request approvals and role-tagged comments (Advisor, Critic, Supporter, Ranter)",
+        "Deterministic 1-to-1 chat IDs with E2EE ciphertext/nonce/MAC stored in Firestore and PBKDF2 key backup recovery",
+        "IndexedStack 4-tab navigation (Home, Explore, Messages with unread badge, Profile) managed with Provider"
+      ],
+      "modTitle": "Key Services & Collections",
+      "modules": [
+        {
+          "code": "ChatEncryptionService",
+          "desc": "X25519 key pairs, HKDF shared secret derivation, AES-GCM encryption & PBKDF2 backup"
+        },
+        {
+          "code": "FirestoreService & AuthService",
+          "desc": "Streams for posts, nested replies, community approvals, notifications & auth"
+        },
+        {
+          "code": "Firestore Collections",
+          "desc": "users/, posts/ (+ likes & comments/replies), communities/, chats/messages, notifications/"
+        }
+      ]
+    }
+  }
+]

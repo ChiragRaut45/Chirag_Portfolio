@@ -1,0 +1,72 @@
+/* Background treatment, page wrapper, gradients and progress bar */
+/* Aurora Mesh + Particle Canvas */
+.bg-aurora{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  overflow:hidden;
+}
+.aurora-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(95px);
+  opacity:.34;
+  will-change:transform;
+}
+.ao1{
+  width:52vw;height:52vw;max-width:740px;max-height:740px;
+  top:-18%;right:-10%;
+  background:radial-gradient(circle,var(--c1),transparent 70%);
+  animation:aurora1 20s ease-in-out infinite alternate;
+}
+.ao2{
+  width:48vw;height:48vw;max-width:680px;max-height:680px;
+  top:24%;left:-16%;
+  background:radial-gradient(circle,var(--c2),transparent 70%);
+  animation:aurora2 24s ease-in-out infinite alternate;
+}
+.ao3{
+  width:42vw;height:42vw;max-width:600px;max-height:600px;
+  bottom:-14%;right:14%;
+  background:radial-gradient(circle,var(--c3),transparent 72%);
+  opacity:.22;
+  animation:aurora3 22s ease-in-out infinite alternate;
+}
+@keyframes aurora1{to{transform:translate(-60px,50px) scale(1.12)}}
+@keyframes aurora2{to{transform:translate(70px,-40px) scale(1.15)}}
+@keyframes aurora3{to{transform:translate(-50px,-60px) scale(1.08)}}
+
+#fx{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.7;
+}
+
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.grad{
+  background:linear-gradient(105deg,var(--c1),var(--c2),var(--c3),var(--c1));
+  background-size:240% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:sheen 7s linear infinite;
+}
+@keyframes sheen{to{background-position:240% center}}
+
+#bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  z-index:35;
+  box-shadow:0 0 14px color-mix(in srgb,var(--c1) 70%,transparent);
+}
+
