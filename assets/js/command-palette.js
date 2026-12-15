@@ -46,7 +46,7 @@ export function initCommandPalette(projects, { modal, openProjectModal, closePro
       toggleTheme();
       showToast(`Switched to ${getTheme()} mode ✓`);
     }},
-    {group:"Actions & Links",ico:"📄",title:"View Resume",hint:"Google Drive ↗",kw:"resume cv pdf",run:()=>window.open("https://drive.google.com/file/d/1TAS81-X6aHiV2xNFnpiXefYFrxStehUG/view?usp=drive_link","_blank","noopener")},
+    {group:"Actions & Links",ico:"📄",title:"View Resume",hint:"Google Drive ↗",kw:"resume cv pdf",run:()=>window.open("https://drive.google.com/file/d/1SYfeU2Ufa7L266t_hgUl7OI58kTvmehI/view?usp=sharing","_blank","noopener")},
     {group:"Actions & Links",ico:"🐙",title:"Open GitHub Profile",hint:"@ChiragRaut45 ↗",kw:"github repos code",run:()=>window.open("https://github.com/ChiragRaut45","_blank","noopener")},
     {group:"Actions & Links",ico:"💼",title:"Open LinkedIn Profile",hint:"LinkedIn ↗",kw:"linkedin profile connect",run:()=>window.open("https://www.linkedin.com/in/chirag-raut-b09264290/","_blank","noopener")},
     {group:"Actions & Links",ico:"🧩",title:"Open LeetCode Profile",hint:"@ChiragRaut77 ↗",kw:"leetcode dsa coding",run:()=>window.open("https://leetcode.com/u/ChiragRaut77/","_blank","noopener")}
