@@ -1,13 +1,22 @@
 const GA_ID = "G-ZRHXXZQMLY";
-const CONSENT_KEY = "portfolio_analytics_consent";
 
-let analyticsStarted = false;
+let disabled = false;
 
-function startAnalytics() {
-    if (analyticsStarted) return;
+try {
+    disabled =
+        localStorage.getItem("portfolio_analytics_consent") === "denied";
+} catch {
+    disabled = true;
+}
 
-    analyticsStarted = true;
+if (navigator.globalPrivacyControl === true ||
+    navigator.doNotTrack === "1") {
+    disabled = true;
+}
 
+window["ga-disable-" + GA_ID] = disabled;
+
+if (!disabled) {
     window.dataLayer = window.dataLayer || [];
 
     window.gtag = function () {
@@ -15,21 +24,19 @@ function startAnalytics() {
     };
 
     gtag("consent", "default", {
-        analytics_storage: "denied",
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied"
-    });
-
-    gtag("consent", "update", {
-        analytics_storage: "granted"
     });
 
     gtag("js", new Date());
 
     gtag("config", GA_ID, {
         allow_google_signals: false,
-        allow_ad_personalization_signals: false
+        allow_ad_personalization_signals: false,
+        cookie_prefix: "chirag_portfolio",
+        cookie_domain: "none",
+        page_location: location.origin + location.pathname
     });
 
     const script = document.createElement("script");
@@ -40,29 +47,13 @@ function startAnalytics() {
     document.head.appendChild(script);
 }
 
-const banner = document.getElementById("analytics-consent");
-
-const preference = localStorage.getItem(CONSENT_KEY);
-
-if (preference === "granted") {
-    startAnalytics();
-} else if (!preference) {
-    banner.hidden = false;
-}
-
-document.getElementById("analytics-accept").onclick = () => {
-    localStorage.setItem(CONSENT_KEY, "granted");
-    banner.hidden = true;
-    startAnalytics();
-};
-
-document.getElementById("analytics-reject").onclick = () => {
-    localStorage.setItem(CONSENT_KEY, "denied");
-    window["ga-disable-" + GA_ID] = true;
-    banner.hidden = true;
-    location.reload();
-};
-
-document.getElementById("analytics-settings").onclick = () => {
-    banner.hidden = false;
-};
+document.getElementById("analytics-opt-out")
+    ?.addEventListener("click", () => {
+        window["ga-disable-" + GA_ID] = true;
+        try {
+            localStorage.setItem("portfolio_analytics_consent", "denied");
+            location.reload();
+        } catch {
+            alert("Analytics disabled for this page.");
+        }
+    });
