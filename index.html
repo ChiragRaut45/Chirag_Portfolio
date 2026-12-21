@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="assets/css/animations.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
 <link rel="stylesheet" href="assets/css/editorial.css">
+<link rel="stylesheet" href="assets/css/analytics.css">
 </head>
 <body>
 <div class="bg-aurora" aria-hidden="true">
@@ -194,7 +195,7 @@
     </div>
   </section>
 
-  <footer>© 2026 Chirag Raut · Navi Mumbai · <span class="footer-hint">Press <kbd>Ctrl+K</kbd> to quick-navigate</span></footer>
+  <footer>© 2026 Chirag Raut · Navi Mumbai · <span class="footer-hint">Press <kbd>Ctrl+K</kbd> to quick-navigate</span> · <button id="analytics-settings" type="button" aria-controls="analytics-consent" aria-expanded="false">Privacy Settings</button></footer>
 </div>
 
 <div class="cmd-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
@@ -245,5 +246,17 @@
 </div>
 
 <script type="module" src="assets/js/main.js"></script>
+<!-- Optional website analytics. The Google tag loads only after consent. -->
+<div id="analytics-consent" role="region" aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title">Analytics preferences</h2>
+  <p>Optional Google Analytics cookies help me understand visits, device types and interactions with this portfolio. You can accept or decline and change your choice at any time in Privacy Settings.</p>
+  <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a></p>
+  <div class="analytics-actions">
+    <button id="analytics-accept" type="button">Accept analytics</button>
+    <button id="analytics-reject" type="button">Decline</button>
+  </div>
+</div>
+
+<script type="module" src="assets/js/analytics.js"></script>
 </body>
 </html>

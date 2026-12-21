@@ -1,0 +1,28 @@
+#analytics-consent[hidden] {
+    display: none;
+}
+
+#analytics-consent {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 420px;
+    padding: 20px;
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    z-index: 9999;
+    font-size: 13px;
+}
+
+#analytics-consent button,
+#analytics-settings {
+    padding: 8px 14px;
+    margin-top: 8px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 12px;
+}
